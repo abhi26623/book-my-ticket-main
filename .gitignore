@@ -1,0 +1,4 @@
+node_modules/
+.env
+Hackathon_Postgres_Guide.md
+*.txt

@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stellar Seat Booking</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap");
+      body {
+        font-family: "Outfit", sans-serif;
+        background-color: #0f172a;
+        color: #f8fafc;
+      }
+    </style>
+  </head>
+  <body
+    class="min-h-screen flex items-center justify-center p-6 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 relative"
+  >
+    <!-- Top Right Auth Buttons -->
+    <div class="fixed top-6 right-6 z-40" id="topRightAuth">
+      <button id="topNavLoginBtn" onclick="openAuthModal()" class="px-6 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold transition-all shadow-lg hidden">Sign In</button>
+      <div id="topNavLoggedInPanel" class="hidden flex items-center gap-4 bg-slate-800/80 backdrop-blur px-4 py-2 rounded-2xl border border-slate-700">
+          <span class="text-emerald-400 font-semibold">✅ Logged in</span>
+          <button onclick="logout()" class="px-4 py-1.5 rounded-xl bg-rose-500/20 border border-rose-500/30 text-rose-400 text-sm hover:bg-rose-500/30 transition-all shadow-lg">Logout</button>
+      </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="authModalOverlay" class="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm hidden items-center justify-center opacity-0 transition-opacity duration-300">
+      <div id="authPanel" class="max-w-md w-full mx-4 bg-slate-800 border border-slate-700 p-8 rounded-3xl shadow-2xl relative scale-95 transition-transform duration-300">
+        <button onclick="closeAuthModal()" class="absolute top-4 right-5 text-slate-400 hover:text-white text-2xl font-bold">&times;</button>
+        <div id="loginForm">
+          <h2 class="text-2xl font-semibold text-slate-200 mb-6">🔐 Sign In</h2>
+          <input id="emailInput" type="email" placeholder="Email" class="w-full mb-4 px-4 py-3 rounded-xl bg-slate-900 border border-slate-600 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+          <input id="passwordInput" type="password" placeholder="Password" class="w-full mb-6 px-4 py-3 rounded-xl bg-slate-900 border border-slate-600 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+          <button onclick="login()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold transition-all text-lg">Sign In</button>
+          <p class="text-center text-slate-500 text-sm mt-4">No account? <a href="#" onclick="showRegister()" class="text-emerald-400 hover:underline">Register</a></p>
+        </div>
+        <div id="registerForm" class="hidden">
+          <h2 class="text-2xl font-semibold text-slate-200 mb-6">📝 Register</h2>
+          <input id="regName" type="text" placeholder="Name" class="w-full mb-4 px-4 py-3 rounded-xl bg-slate-900 border border-slate-600 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+          <input id="regEmail" type="email" placeholder="Email" class="w-full mb-4 px-4 py-3 rounded-xl bg-slate-900 border border-slate-600 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+          <input id="regPassword" type="password" placeholder="Password (min 8 chars)" class="w-full mb-6 px-4 py-3 rounded-xl bg-slate-900 border border-slate-600 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+          <button onclick="register()" class="w-full py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-white font-bold transition-all text-lg">Register</button>
+          <p class="text-center text-slate-500 text-sm mt-4">Have account? <a href="#" onclick="showLogin()" class="text-emerald-400 hover:underline">Sign In</a></p>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="max-w-7xl w-full bg-slate-800/80 backdrop-blur-xl rounded-3xl shadow-2xl p-10 border border-slate-700/50"
+    >
+      <div class="text-center mb-10">
+        <h1
+          class="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400 mb-4 tracking-tight"
+        >
+          ChaiCode Cinema - Now Showing<br />
+          <br />
+          <span class="text-red-400">
+            <span class="font-bold">Dhurandhar The Revenge</span>
+          </span>
+        </h1>
+        <p class="text-slate-400 text-lg">Jassi ko ghar ki yaad kyu nhi aai?</p>
+      </div>
+
+
+      <div class="flex justify-center mb-10">
+        <div
+          class="bg-slate-900/50 rounded-full px-6 py-3 border border-slate-700 flex gap-8 items-center"
+        >
+          <div class="flex items-center gap-3">
+            <div
+              class="w-4 h-4 rounded-full bg-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.6)]"
+            ></div>
+            <span class="text-slate-300 font-medium tracking-wide"
+              >Available</span
+            >
+          </div>
+          <div class="w-px h-6 bg-slate-700"></div>
+          <div class="flex items-center gap-3">
+            <div
+              class="w-4 h-4 rounded-full bg-rose-500/20 border border-rose-500/50"
+            ></div>
+            <span class="text-slate-400 font-medium tracking-wide">Booked</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-center">
+        <div
+          class="bg-slate-900/40 p-8 rounded-2xl border border-slate-700/50 shadow-inner"
+        >
+          <table
+            id="tbl"
+            class="border-separate border-spacing-4 mx-auto"
+          ></table>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let token = localStorage.getItem("accessToken") || null;
+
+      function showRegister() {
+        document.getElementById("loginForm").classList.add("hidden");
+        document.getElementById("registerForm").classList.remove("hidden");
+      }
+      function showLogin() {
+        document.getElementById("registerForm").classList.add("hidden");
+        document.getElementById("loginForm").classList.remove("hidden");
+      }
+      function openAuthModal() {
+        const overlay = document.getElementById("authModalOverlay");
+        const panel = document.getElementById("authPanel");
+        overlay.classList.remove("hidden");
+        overlay.classList.add("flex");
+        setTimeout(() => {
+          overlay.classList.remove("opacity-0");
+          panel.classList.remove("scale-95");
+          panel.classList.add("scale-100");
+        }, 10);
+      }
+
+      function closeAuthModal() {
+        const overlay = document.getElementById("authModalOverlay");
+        const panel = document.getElementById("authPanel");
+        overlay.classList.add("opacity-0");
+        panel.classList.remove("scale-100");
+        panel.classList.add("scale-95");
+        setTimeout(() => {
+          overlay.classList.add("hidden");
+          overlay.classList.remove("flex");
+        }, 300);
+      }
+
+      function updateAuthUI() {
+        const topLoginBtn = document.getElementById("topNavLoginBtn");
+        const topLoggedInPanel = document.getElementById("topNavLoggedInPanel");
+        if (token) {
+          topLoginBtn.classList.add("hidden");
+          topLoggedInPanel.classList.remove("hidden");
+          closeAuthModal();
+        } else {
+          topLoggedInPanel.classList.add("hidden");
+          topLoginBtn.classList.remove("hidden");
+        }
+      }
+
+      async function login() {
+        const email = document.getElementById("emailInput").value;
+        const password = document.getElementById("passwordInput").value;
+        const res = await fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password }),
+        });
+        const data = await res.json();
+        if (data.success) {
+          token = data.data.accessToken;
+          localStorage.setItem("accessToken", token);
+          updateAuthUI();
+        } else {
+          alert("Login failed: " + data.message);
+        }
+      }
+
+      async function register() {
+        const name = document.getElementById("regName").value;
+        const email = document.getElementById("regEmail").value;
+        const password = document.getElementById("regPassword").value;
+        const res = await fetch("/api/auth/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, password }),
+        });
+        const data = await res.json();
+        if (data.success) {
+          alert("Registered! Please login now.");
+          showLogin();
+        } else {
+          alert("Register failed: " + data.message);
+        }
+      }
+
+      function logout() {
+        token = null;
+        localStorage.removeItem("accessToken");
+        updateAuthUI();
+      }
+
+      async function run() {
+        updateAuthUI();
+        const tbl = document.getElementById("tbl");
+        const res = await fetch("/api/seats");   // ✅ updated API path
+        const data = await res.json();
+        const j = data.data.sort((a, b) => a.id - b.id);
+        let tr;
+        for (let i = 0; i < j.length; i++) {
+          if (i % 8 === 0) tr = document.createElement("tr");
+
+          const td = document.createElement("td");
+          const baseClasses =
+            "w-32 h-32 rounded-2xl text-center align-middle text-2xl font-bold transition-all duration-300 select-none relative group";
+
+          if (j[i].isbooked) {
+            td.className = `${baseClasses} bg-rose-500/10 text-rose-500/60 border border-rose-500/20 cursor-not-allowed`;
+            td.innerHTML = `
+              <span class="relative z-10">${j[i].id}</span>
+              <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 px-4 py-2 bg-slate-900 border border-slate-700 text-sm text-slate-300 rounded-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 whitespace-nowrap shadow-2xl z-50 pointer-events-none font-normal">
+                Booked by user #<span class="font-bold text-white ml-1">${j[i].user_id}</span>
+                <div class="absolute top-full left-1/2 -translate-x-1/2 -mt-[1px] border-[6px] border-transparent border-t-slate-700"></div>
+              </div>`;
+          } else {
+            td.className = `${baseClasses} bg-emerald-500 text-white border-2 border-emerald-400 shadow-[0_0_20px_rgba(16,185,129,0.3)] cursor-pointer hover:bg-emerald-400 hover:-translate-y-1.5 hover:shadow-[0_10px_25px_rgba(16,185,129,0.5)] active:scale-95`;
+            td.innerHTML = `<span class="relative z-10">${j[i].id}</span>`;
+          }
+
+          td.addEventListener("click", async function (e) {
+            const currentTd = e.currentTarget;
+            if (currentTd.classList.contains("cursor-not-allowed")) return;
+
+            if (!token) {
+              openAuthModal();
+              return;
+            }
+
+            const isConfirmed = window.confirm("Are you sure you want to book this seat?");
+            if (!isConfirmed) return;
+
+            try {
+              const id = j[i].id;
+              const res = await fetch(`/api/seats/book/${id}`, {
+                method: "PUT",
+                headers: { Authorization: `Bearer ${token}` },  // ✅ JWT auth
+              });
+              const data = await res.json();
+
+              if (data.success) {
+                alert("Booked successfully!");
+                currentTd.className = `${baseClasses} bg-rose-500/10 text-rose-500/60 border border-rose-500/20 cursor-not-allowed`;
+                currentTd.innerHTML = `<span class="relative z-10">${id}</span>`;
+              } else {
+                alert("FAILED: " + data.message);
+              }
+            } catch (ex) {
+              alert("Error booking: " + ex);
+            }
+          });
+          tr.appendChild(td);
+          tbl.appendChild(tr);
+        }
+      }
+      run();
+    </script>
+  </body>
+</html>
